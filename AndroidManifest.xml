@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:allowBackup="true"
+        android:label="Peão Arena"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Widget 1: Ofensiva Diária -->
+        <receiver
+            android:name=".StreakWidgetProvider"
+            android:exported="true"
+            android:label="Peão Arena • Ofensiva Diária">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_streak_info" />
+        </receiver>
+
+        <!-- Widget 2: Meu Peão -->
+        <receiver
+            android:name=".TopStatusWidgetProvider"
+            android:exported="true"
+            android:label="Peão Arena • Meu Peão">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_top_info" />
+        </receiver>
+
+        <!-- Widget 3: Jardim e Moedas -->
+        <receiver
+            android:name=".GardenWidgetProvider"
+            android:exported="true"
+            android:label="Peão Arena • Jardim">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_garden_info" />
+        </receiver>
+
+        <!-- Widget 4: Futebol & Placar -->
+        <receiver
+            android:name=".SoccerWidgetProvider"
+            android:exported="true"
+            android:label="Peão Arena • Futebol">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_soccer_info" />
+        </receiver>
+
+    </application>
+</manifest>
